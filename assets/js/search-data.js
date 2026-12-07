@@ -42,7 +42,7 @@ ninja.data = [{
               window.location.href = "/projects/LobeliaSilhouettes/";
             },},{id: "projects-mcp-servers",
           title: 'MCP Servers',
-          description: "MCP servers for plant genomics research with LLMs: locus lookup, dataset search, phenotyping, phylogenetics, and a job broker.",
+          description: "MCP servers for plant genomics research with LLMs: locus lookup, dataset search, phylogenetics, and a job broker.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/MCPServers/";
             },},{id: "projects-orchids",
