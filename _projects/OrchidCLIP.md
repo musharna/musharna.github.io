@@ -14,14 +14,18 @@ Orchids have over 30,000 species, and photos of them online are uneven. A few cu
 
 ## Identification: orchid-clip-v8
 
-A fine-tune of [BioCLIP 2](https://huggingface.co/imageomics/bioclip-2) (ViT-L/14) on 1.14M photos of 5,124 species. Rare species were sampled more often (weight ∝ 1/√n), names were mapped to accepted species in WCVP, and images that scored badly against their own label were dropped.
+A fine-tune of [BioCLIP 2](https://huggingface.co/imageomics/bioclip-2) (ViT-L/14) on 1.12M photos of 5,124 species. Rare species were sampled more often (weight ∝ 1/√n), names were mapped to accepted species in WCVP, and images that scored badly against their own label were dropped.
 
 | model              | top-1 per image | top-1 per genus | top-5     |
 | ------------------ | --------------- | --------------- | --------- |
-| BioCLIP 2          | 0.873           | 0.768           | 0.978     |
+| BioCLIP 2          | 0.710           | 0.471           | 0.877     |
 | **orchid-clip-v8** | **0.911**       | **0.844**       | **0.986** |
 
-The holdout is 4,000 images from a hash-partitioned 2% bucket. It is mostly _Ophrys_, so the per-genus column (14 genera, each weighted equally) is the fairer comparison. Gains were largest on small genera such as _Lepanthes_ and _Stelis_. It is a closed-set test against the 547 species in the holdout, and 320 of the 355 errors are between species of the same genus.
+The holdout is 4,000 images from a hash-partitioned 2% bucket. It is mostly _Ophrys_, so the per-genus column weights 14 genera equally. It is a closed-set test against the 547 species in the holdout, and 320 of v8's 355 errors are between species of the same genus.
+
+The gap in this table is generous to v8. Both models were scored with seven orchid prompts, and BioCLIP 2 does better with its own training caption. 422 photos carry a name that is now a synonym, and about 2,500 of the 4,000 show an iNaturalist observation that is also in the training pool. On the 1,488 photos with no shared observation, with accepted names and BioCLIP 2's own caption, species top-1 is 0.843 for BioCLIP 2 and 0.886 for v8 per image, and 0.603 and 0.720 per genus. On 1,439 photos posted after training, ranked by similarity to reference photos of 25,284 species, it is 0.627 and 0.673 per image.
+
+_Corrected 2026-12-22: the BioCLIP 2 numbers in this table and the chart below were those of an earlier fine-tune, orchid-clip-v7, by mistake. The v8 numbers have not changed._
 
 <div class="row justify-content-center mt-3 mb-2">
   <div class="col-12 p-0">
