@@ -63,12 +63,34 @@
     {
       "id": "orchidclip-per-image-headline",
       "date": "2026-08-08",
-      "note": "top1 in the harness is correct1/n, per image. Ophrys is 2,754 of 4,000 images and gains least (+2.8 pp), so the per-image mean is the statistic that hides the long tail the page argues for. Macro over the 14 reported genera is 0.768 -> 0.844, +7.6 pp.",
+      "note": "top1 in the harness is correct1/n, per image. Ophrys is 2,754 of 4,000 images and gains least (+2.8 pp), so the per-image mean is the statistic that hides the long tail the page argues for. Macro over the 14 reported genera is 0.768 -> 0.844, +7.6 pp. Correction 2026-12-22: the 0.768 and the +2.8 pp compare v8 with orchid-clip-v7, not BioCLIP 2; see orchidclip-bioclip2-row-was-v7.",
       "fixed_by": ["musharna.github.io#96", "musharna/orchid-clip#10", "hf:orchid-clip-v8 PR 1"],
       "retracted": [],
       "required": "0.844",
       "required_on": ["site", "github:musharna/orchid-clip", "hf:musharna/orchid-clip-v8"],
       "surfaces": ["site", "github:musharna/orchid-clip", "hf:musharna/orchid-clip-v8"],
+      "allow_if_line_matches": []
+    },
+    {
+      "id": "orchidclip-bioclip2-row-was-v7",
+      "date": "2026-12-22",
+      "note": "The April table's BioCLIP 2 row came from eval_v8_vs_v7.json, where orchid-clip-v7 sits under the key 'bioclip2'; it equals v7's row in bioclip_vs_v7.json for every genus. The real row, from bioclip_vs_v8_raw.json, is 0.710 per image, 0.471 per genus, 0.877 top-5, 0.964 genus.",
+      "fixed_by": ["musharna.github.io", "musharna/orchid-clip", "hf:orchid-clip-v8"],
+      "retracted": ["0.873", "0.768", "+7.6 pp", "+3.8 pp", "+3.8 percentage points"],
+      "required": "0.710",
+      "required_on": ["site", "github:musharna/orchid-clip", "hf:musharna/orchid-clip-v8"],
+      "surfaces": ["site", "github:musharna/orchid-clip", "hf:musharna/orchid-clip-v8"],
+      "allow_if_line_matches": []
+    },
+    {
+      "id": "orchidclip-names-only-lead",
+      "date": "2026-12-22",
+      "note": "The December names-only leads (v8 +3.8 points, v9cw05 +16.4) were measured with 7 orchid prompts from the fine-tunes' own training captions. With BioCLIP's caption 'a photo of {name}.' BioCLIP 2 beats v8 and BioCLIP 2.5 ties v9cw05.",
+      "fixed_by": ["hf:orchid-clip-v8", "hf:orchid-clip-v9cw05"],
+      "retracted": ["names 3.8 points more species", "names 16.4 points more"],
+      "required": "a photo of {name}.",
+      "required_on": ["hf:musharna/orchid-clip-v8", "hf:musharna/orchid-clip-v9cw05"],
+      "surfaces": ["hf:musharna/orchid-clip-v8", "hf:musharna/orchid-clip-v9cw05"],
       "allow_if_line_matches": []
     }
   ]

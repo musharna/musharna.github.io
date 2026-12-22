@@ -70,7 +70,7 @@
     - title: orchid-clip — orchid identification with a fine-tuned BioCLIP 2
       year: 2026
       description:
-        - Per-genus top-1 0.768 → 0.844 over BioCLIP 2 on a 14-genus holdout; the demo reports genus and names a species only when confident
+        - Species top-1 0.627 → 0.673 over BioCLIP 2 on 1,439 photos posted after training, using reference photos; the demo reports genus and names a species only when confident
       linkitems:
         - linkname: write-up
           link: /projects/OrchidCLIP/
